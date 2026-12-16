@@ -1,0 +1,60 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/vaultdeposit.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/vaultdeposit.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=zero-vault-id result=temMALFORMED expected=temMALFORMED status=PASS
+case=amount-zero result=temBAD_AMOUNT expected=temBAD_AMOUNT status=PASS
+case=preflight-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=vault-missing result=tecNO_ENTRY expected=tecNO_ENTRY status=PASS
+case=wrong-asset result=tecWRONG_ASSET expected=tecWRONG_ASSET status=PASS
+case=non-transferable result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=frozen-issue result=tecFROZEN expected=tecFROZEN status=PASS
+case=locked-mpt result=tecLOCKED expected=tecLOCKED status=PASS
+case=frozen-shares result=tecLOCKED expected=tecLOCKED status=PASS
+case=private-no-domain result=tecNO_AUTH expected=tecNO_AUTH status=PASS
+case=private-owner-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=insufficient-funds result=tecINSUFFICIENT_FUNDS expected=tecINSUFFICIENT_FUNDS status=PASS
+case=deposit-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=account-deletion-vault-gone result=tecNO_ENTRY expected=tecNO_ENTRY status=PASS
+case=first-deposit-1to1 result=1000 expected=1000 status=PASS
+case=shares-pro-rata result=250 expected=250 status=PASS
+case=shares-precision-loss result=0 expected=0 status=PASS
+case=assets-maximum-exceeded result=True expected=True status=PASS
+case=assets-maximum-zero-unlimited result=False expected=False status=PASS
+case=resource-exhaustion-1000-deposits result=1000 expected=1000 status=PASS
+case=resource-exhaustion-fee-bound result=50 expected=50 status=PASS
+case=manifest-report.md result=3ddf2d16fc264c37fda7f170453c4ae220051b0d55a9a1dc4cbab747e03141ee expected=3ddf2d16fc264c37fda7f170453c4ae220051b0d55a9a1dc4cbab747e03141ee status=PASS
+case=manifest-README.md result=33a0f2ccf1e0446aae822ea2f352cbc471ef5a3a1d97e5049f3f4acb9d6d5fe6 expected=33a0f2ccf1e0446aae822ea2f352cbc471ef5a3a1d97e5049f3f4acb9d6d5fe6 status=PASS
+case=manifest-tamper-detected result=True expected=True status=PASS
+manifest-tamper recorded=3ddf2d16fc264c37fda7f170453c4ae220051b0d55a9a1dc4cbab747e03141ee actual=42294daac3fc7eff5b2cdadd75bee56f54b2e0fa82ba619fc34306937ed03430
+cases=24 passed=24
+harness=PASS
+report.md: OK
+README.md: OK
+harness/vaultdeposit.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
+$ tamper-abort check (same commands as CI tamper-abort job)
+report.md: FAILED
+README.md: OK
+harness/vaultdeposit.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+ABORT before regeneration: manifest verification failed as expected
+report.md: OK
+README.md: OK
+harness/vaultdeposit.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+manifest restored and verified OK
